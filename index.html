@@ -76,6 +76,8 @@
     gap: 20px;
   }
   .card {
+    position: relative;
+    overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -100,6 +102,18 @@
   }
   .chip.live { background: var(--blue); color: #04122b; }
   .chip.wip { border: 1px solid var(--line); color: var(--muted); }
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-size: cover, cover;
+    background-position: center, center;
+    border-radius: inherit;
+  }
+  .card > :not(.card-bg) {
+    position: relative;
+    z-index: 1;
+  }
   .card h2 {
     font-family: "Audiowide", sans-serif;
     font-weight: 400;
@@ -149,6 +163,7 @@
 
   <section class="grid">
     <article class="card">
+      <div class="card-bg" style="background-image: linear-gradient(180deg, rgba(6,10,22,0.42) 0%, rgba(6,10,22,0.86) 52%, rgba(6,10,22,0.98) 100%), url('assets/match-chain-preview.png');"></div>
       <span class="chip live">Live</span>
       <h2>Match Chain</h2>
       <p>Rotate the pipe tiles until one unbroken chain runs from GENESIS to HEADER. Pure skill, no chance element, free training mode included.</p>
@@ -159,6 +174,7 @@
     </article>
 
     <article class="card">
+      <div class="card-bg" style="background-image: linear-gradient(180deg, rgba(6,10,22,0.42) 0%, rgba(6,10,22,0.86) 52%, rgba(6,10,22,0.98) 100%), url('assets/whot-preview.png');"></div>
       <span class="chip live">Live</span>
       <h2>Whot</h2>
       <p>Nigerian whot for the browser: solo against bots, pass and play, and online rooms. Every round ends with a piece of African history.</p>
